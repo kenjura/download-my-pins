@@ -1,0 +1,11 @@
+{
+  "name": "@download-my-pins/extension",
+  "version": "0.1.0",
+  "description": "Chrome extension to bulk download Pinterest images",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "echo 'Extension dev server not yet configured'",
+    "build": "echo 'Extension build not yet configured'"
+  }
+}

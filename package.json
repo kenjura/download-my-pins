@@ -1,0 +1,27 @@
+{
+  "name": "download-my-pins",
+  "version": "0.1.0",
+  "description": "Bulk download Pinterest images with AI-powered intelligent naming",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:extension": "pnpm --filter @download-my-pins/extension build",
+    "dev:extension": "pnpm --filter @download-my-pins/extension dev",
+    "build:processor": "cd packages/image-processor && cargo build --release",
+    "process:images": "cd packages/image-processor && cargo run --release -- process \"${IMAGE_INPUT_DIR:-.}\" \"${IMAGE_OUTPUT_DIR:-./output}\""
+  },
+  "keywords": [
+    "pinterest",
+    "chrome-extension",
+    "image-downloader",
+    "ollama",
+    "llava",
+    "ai"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  }
+}

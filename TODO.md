@@ -7,10 +7,10 @@ A monorepo containing:
 
 ---
 
-## Phase 0: Monorepo Setup
+## Phase 0: Monorepo Setup ✅ COMPLETE
 
-### 0.1 Repository Structure
-- [ ] Set up monorepo folder structure:
+### 0.1 Repository Structure ✅
+- [x] Set up monorepo folder structure:
   ```
   /
     .env.example           # Ollama endpoint, model config
@@ -22,22 +22,26 @@ A monorepo containing:
       /extension           # Chrome Extension (TypeScript)
       /image-processor     # Rust CLI for AI renaming
   ```
-- [ ] Configure pnpm workspaces in `pnpm-workspace.yaml`
-- [ ] Create root `package.json` with workspace scripts:
-  - [ ] `pnpm build:extension` - Build Chrome extension
-  - [ ] `pnpm dev:extension` - Dev mode with hot reload
-  - [ ] `pnpm build:processor` - Build Rust CLI (cargo build --release)
-  - [ ] `pnpm process:images` - Run image processor
-- [ ] Create `.env.example` with:
-  - [ ] `OLLAMA_HOST` (default: http://localhost:11434)
-  - [ ] `OLLAMA_MODEL` (default: llava)
-  - [ ] `IMAGE_INPUT_DIR`
-  - [ ] `IMAGE_OUTPUT_DIR`
+- [x] Configure pnpm workspaces in `pnpm-workspace.yaml`
+- [x] Create root `package.json` with workspace scripts:
+  - [x] `pnpm build:extension` - Build Chrome extension
+  - [x] `pnpm dev:extension` - Dev mode with hot reload
+  - [x] `pnpm build:processor` - Build Rust CLI (cargo build --release)
+  - [x] `pnpm process:images` - Run image processor
+- [x] Create `.env.example` with:
+  - [x] `OLLAMA_HOST` (default: http://localhost:11434)
+  - [x] `OLLAMA_MODEL` (default: llava)
+  - [x] `IMAGE_INPUT_DIR`
+  - [x] `IMAGE_OUTPUT_DIR`
 
-### 0.2 Shared Configuration
-- [ ] Create root `.gitignore` (node_modules, target, dist, .env)
-- [ ] Set up root-level documentation
-- [ ] Configure CI/CD for both packages (optional)
+### 0.2 Shared Configuration ✅
+- [x] Create root `.gitignore` (node_modules, target, dist, .env)
+- [x] Set up root-level documentation
+- [x] CI/CD moved to dedicated Phase 14
+
+### 0.3 Node/Rust Environment ✅
+- [x] Choose a node version (Node 22 LTS) and create `.nvmrc`
+- [x] Create `rust-toolchain.toml` for stable Rust
 
 ---
 
@@ -460,6 +464,43 @@ Priority order for URL patterns:
 4. Processor sends each image to Ollama LLaVA
 5. LLM describes image in filename-friendly format
 6. Processor renames: `female-elf-with-blue-hair-and-sword.jpg`
+
+---
+
+## Phase 14: CI/CD Pipeline
+
+### 14.1 GitHub Actions - Extension
+- [ ] Create `.github/workflows/extension.yml`
+- [ ] Trigger on push/PR to `main` and `packages/extension/**`
+- [ ] Setup Node.js with version from `.nvmrc`
+- [ ] Install pnpm dependencies
+- [ ] Run linting (`pnpm lint:extension`)
+- [ ] Run unit tests (`pnpm test:extension`)
+- [ ] Build extension (`pnpm build:extension`)
+- [ ] Upload build artifact (extension.zip)
+
+### 14.2 GitHub Actions - Image Processor
+- [ ] Create `.github/workflows/processor.yml`
+- [ ] Trigger on push/PR to `main` and `packages/image-processor/**`
+- [ ] Setup Rust toolchain from `rust-toolchain.toml`
+- [ ] Cache cargo dependencies
+- [ ] Run `cargo fmt --check`
+- [ ] Run `cargo clippy`
+- [ ] Run `cargo test`
+- [ ] Build release binary (`cargo build --release`)
+- [ ] Upload binary artifact
+
+### 14.3 Combined CI Workflow
+- [ ] Create `.github/workflows/ci.yml` for full repo checks
+- [ ] Run on all PRs to `main`
+- [ ] Matrix build for processor (linux, macos, windows)
+- [ ] Create GitHub Release on version tags
+- [ ] Attach extension.zip and processor binaries to release
+
+### 14.4 Quality Gates
+- [ ] Require CI pass before merge
+- [ ] Add status badges to README
+- [ ] Configure branch protection rules
 
 ---
 
