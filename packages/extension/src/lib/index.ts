@@ -4,3 +4,4 @@
 
 export * from './messages';
 export * from './pinterest';
+export * from './dom-analysis';

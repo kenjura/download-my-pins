@@ -6,6 +6,7 @@ export enum MessageType {
   // General
   PING = 'PING',
   GET_PAGE_INFO = 'GET_PAGE_INFO',
+  GET_DOM_ANALYSIS = 'GET_DOM_ANALYSIS',
   
   // Scanning
   SCAN_PINS = 'SCAN_PINS',
@@ -28,16 +29,44 @@ export interface DownloadImagePayload {
   filename: string;
 }
 
+export interface BoardInfo {
+  username: string;
+  boardName: string;
+}
+
+export interface DOMAnalysisData {
+  gridFound: boolean;
+  gridType: 'masonry' | 'grid' | 'unknown';
+  pinContainerCount: number;
+  pinImageCount: number;
+  matchedSelectors: string[];
+  issues: string[];
+}
+
 export interface PageInfoData {
   pageType: string;
+  pageTypeName: string;
   url: string;
   isPinterest: boolean;
+  isDownloadable: boolean;
+  boardInfo: BoardInfo | null;
+  domAnalysis: DOMAnalysisData | null;
+}
+
+export interface PinDataMessage {
+  pinId: string;
+  pinUrl: string;
+  thumbnailUrl: string;
+  highResUrl: string;
+  altText?: string;
+  isVideo: boolean;
 }
 
 export interface ScanPinsData {
-  message?: string;
   pinCount: number;
-  pins: string[];
+  pins: PinDataMessage[];
+  domAnalysis: DOMAnalysisData | null;
+  boardInfo: BoardInfo | null;
 }
 
 export interface ExtensionMessage {
