@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Download My Pins</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="popup">
+      <header class="header">
+        <h1>📌 Download My Pins</h1>
+      </header>
+
+      <main class="content">
+        <div id="status" class="status">
+          <span class="status-icon">⏳</span>
+          <span class="status-text">Checking page...</span>
+        </div>
+
+        <div id="controls" class="controls hidden">
+          <button id="scanBtn" class="btn btn-primary">
+            🔍 Scan Board
+          </button>
+          
+          <div id="scanProgress" class="progress hidden">
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 0%"></div>
+            </div>
+            <span class="progress-text">0 pins found</span>
+          </div>
+
+          <button id="downloadBtn" class="btn btn-success hidden">
+            ⬇️ Download All
+          </button>
+
+          <div id="downloadProgress" class="progress hidden">
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 0%"></div>
+            </div>
+            <span class="progress-text">0 / 0 downloaded</span>
+          </div>
+        </div>
+
+        <div id="notPinterest" class="not-pinterest hidden">
+          <p>Navigate to a Pinterest board or pins page to use this extension.</p>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <a href="#" id="settingsLink">⚙️ Settings</a>
+      </footer>
+    </div>
+
+    <script type="module" src="index.ts"></script>
+  </body>
+</html>

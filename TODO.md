@@ -45,35 +45,37 @@ A monorepo containing:
 
 ---
 
-## Phase 1: Chrome Extension - Project Setup
+## Phase 1: Chrome Extension - Project Setup ✅ COMPLETE
 
-### 1.1 Extension Scaffolding
-- [ ] Create `manifest.json` (Manifest V3)
-  - [ ] Define permissions: `activeTab`, `storage`, `downloads`, `scripting`
-  - [ ] Set host permissions for `*.pinterest.com`
-  - [ ] Configure service worker (background script)
-  - [ ] Define content script injection rules
-- [ ] Create extension icon set (16x16, 32x32, 48x48, 128x128)
-- [ ] Set up extension folder structure:
+### 1.1 Extension Scaffolding ✅
+- [x] Create `manifest.json` (Manifest V3)
+  - [x] Define permissions: `activeTab`, `storage`, `downloads`, `scripting`
+  - [x] Set host permissions for `*.pinterest.com` and `*.pinimg.com`
+  - [x] Configure service worker (background script)
+  - [x] Define content script injection rules
+- [x] Create extension icon set (16x16, 32x32, 48x48, 128x128) - placeholder red icons
+- [x] Set up extension folder structure:
   ```
   /packages/extension
+    manifest.json
     package.json
     tsconfig.json
     vite.config.ts
+    /public/assets   - Extension icons
+    /scripts         - Build helper scripts
     /src
       /background    - Service worker
       /content       - Content scripts (injected into Pinterest)
       /popup         - Extension popup UI
-      /lib           - Shared utilities
-    /assets          - Icons and static resources
+      /lib           - Shared utilities (messages, pinterest URL parsing)
   ```
 
-### 1.2 Extension Development Environment
-- [ ] Initialize `packages/extension/package.json`
-- [ ] Set up TypeScript configuration
-- [ ] Configure build tool (webpack/vite) for extension bundling
-- [ ] Add ESLint + Prettier for code quality
-- [ ] Create `.gitignore` for node_modules, dist, etc.
+### 1.2 Extension Development Environment ✅
+- [x] Initialize `packages/extension/package.json` with all scripts
+- [x] Set up TypeScript configuration with path aliases
+- [x] Configure Vite with CRXJS plugin for extension bundling
+- [x] Add ESLint + Prettier for code quality
+- [x] Create `.gitignore` for node_modules, dist, etc.
 
 ---
 
